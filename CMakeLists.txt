@@ -104,9 +104,30 @@ add_library(MrsPclTools_PCLSupportLib SHARED
   src/utils/pointcloud_fields_ros.cpp
 )
 
-ament_target_dependencies(MrsPclTools_PCLSupportLib
+target_link_libraries(MrsPclTools_PCLSupportLib
   PUBLIC
-    ${DEPENDENCIES}
+    rclcpp::rclcpp
+    rclcpp_components::component
+    ${geometry_msgs_TARGETS}
+    mrs_lib::mrs_lib
+    ${mrs_msgs_TARGETS}
+    ${mrs_modules_msgs_TARGETS}
+    ${sensor_msgs_TARGETS}
+    ${std_msgs_TARGETS}
+    ${visualization_msgs_TARGETS}
+    ${ouster_ros_LIBRARIES}
+    Eigen3::Eigen
+    image_transport::image_transport
+    pcl_ros::pcl_ros_tf
+    ${pcl_conversions_TARGETS}
+    ${pcl_conversions_LIBRARIES}
+    tf2_eigen::tf2_eigen
+)
+
+target_include_directories(MrsPclTools_PCLSupportLib
+  PUBLIC
+    ${ouster_ros_INCLUDE_DIRS}
+    ${pcl_conversions_INCLUDE_DIRS}
 )
 
 ## | --------------------- MrsPclTools_PCLFiltration --------------------- |
