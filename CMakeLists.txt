@@ -62,6 +62,15 @@ foreach(DEP IN LISTS DEPENDENCIES)
   find_package(${DEP} REQUIRED)
 endforeach()
 
+# Jazzy's pcl_conversions exports no target, only variables (Lyrical: pcl_conversions::pcl_conversions)
+if(NOT TARGET pcl_conversions::pcl_conversions)
+  add_library(pcl_conversions::pcl_conversions INTERFACE IMPORTED)
+  set_target_properties(pcl_conversions::pcl_conversions PROPERTIES
+    INTERFACE_INCLUDE_DIRECTORIES "${pcl_conversions_INCLUDE_DIRS}"
+    INTERFACE_LINK_LIBRARIES "${pcl_conversions_LIBRARIES}"
+  )
+endif()
+
 # # Include Eigen3
 # find_package(Eigen3 REQUIRED)
 # set(Eigen_INCLUDE_DIRS ${EIGEN3_INCLUDE_DIRS})
@@ -119,15 +128,13 @@ target_link_libraries(MrsPclTools_PCLSupportLib
     Eigen3::Eigen
     image_transport::image_transport
     pcl_ros::pcl_ros_tf
-    ${pcl_conversions_TARGETS}
-    ${pcl_conversions_LIBRARIES}
+    pcl_conversions::pcl_conversions
     tf2_eigen::tf2_eigen
 )
 
 target_include_directories(MrsPclTools_PCLSupportLib
   PUBLIC
     ${ouster_ros_INCLUDE_DIRS}
-    ${pcl_conversions_INCLUDE_DIRS}
 )
 
 ## | --------------------- MrsPclTools_PCLFiltration --------------------- |
